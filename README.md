@@ -2,6 +2,26 @@
 Tally Prime MCP (Model Context Protocol) Server implementation to feed Tally Prime ERP data to popular LLM like Claude, ChatGPT supporting MCP client. This MCP Server helps expose functionalities of Tally to LLM directly.
 
 
+## About this fork
+This is a privacy-focused fork of [dhananjay1405/tally-mcp-server](https://github.com/dhananjay1405/tally-mcp-server).
+All credit for the original MCP server, its Tally integration and its tools goes to its author,
+**Dhananjay Gokhale** (Chartered Accountant). Many thanks to him for building it and sharing it as open source
+under the MIT licence.
+
+What this fork adds (see [Privacy mode](#privacy-mode) below and [docs/PRIVACY.md](docs/PRIVACY.md)):
+* **Privacy mode**: personal data (parties, banks, capital and loan ledgers, company names, narrations,
+  addresses, contact details and Indian identifiers like PAN, Aadhaar, GSTIN, UPI) is replaced by random
+  per-session tokens before it reaches the AI. Only financial transaction data is shared as-is.
+* **Local reports with real names**: `export-report` and `export-query` save files on your PC with the
+  tokens turned back into real names; the AI only receives the file path.
+* **A config file** to switch privacy on or off, or open up narrations for audits, without a restart.
+* **A bug fix** for ledger and stock item names that end with a line break.
+
+These changes have been offered to the original project as a pull request. If they are accepted, please use
+the original project; if not, this fork will keep them, gratefully building on the original work.
+
+Fork maintained by [SRathinaGiri](https://github.com/SRathinaGiri).
+
 ## Privacy mode
 This build tokenises personal data before it reaches the AI model: party, bank, capital and loan
 ledgers, company names, narrations, addresses, phone numbers, emails, GSTINs and Indian identifiers
