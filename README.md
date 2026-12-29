@@ -24,7 +24,7 @@ Currently based on **v7.17**.
 
 * **Original version:** use the links in [Download](#download) below. They do not include the tokens.
 * **This fork:** get the code from this page, run `npm install`, and see [docs/PRIVACY.md](docs/PRIVACY.md) for the settings.
-* **Questions about the tokens** belong [here](https://github.com/SRathinaGiri/tally-mcp-server); everything else belongs
+* **Questions about the tokens** go to [SRathinaGiri](https://github.com/SRathinaGiri), not to Dhananjay; everything else belongs
   with the [original project](https://github.com/dhananjay1405/tally-mcp-server/issues).
 
 ## Privacy mode
