@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { executeSQL } from './database.mjs';
-import { vault, getSettings } from './privacy.mjs';
+import { vault, getSettings, SETTINGS_PLACE } from './privacy.mjs';
 
 const reportDir = process.env.REPORT_DIR || path.join(os.homedir(), 'Documents', 'Tally MCP Reports');
 const autoOpen = process.env.REPORT_AUTO_OPEN !== '0';
@@ -49,7 +49,7 @@ export function registerExportTools(mcpServer: McpServer) {
         'privacy-status',
         {
             title: 'Privacy Status',
-            description: `returns the current privacy settings chosen by the user: whether privacy mode is on, how narrations are shared (token = whole narration hidden as NARRATION_n, redact = readable text with names and identifiers inside replaced by tokens) and whether state names are tokenised (token) or shared (keep). These settings are read-only for you; the user changes them in the privacy config file.`,
+            description: `returns the current privacy settings chosen by the user: whether privacy mode is on, how narrations are shared (token = whole narration hidden as NARRATION_n, redact = readable text with names and identifiers inside replaced by tokens) and whether state names are tokenised (token) or shared (keep). These settings are read-only for you; the user changes them in ${SETTINGS_PLACE}.`,
             inputSchema: {},
             annotations: {
                 readOnlyHint: true,
@@ -64,7 +64,7 @@ export function registerExportTools(mcpServer: McpServer) {
                 state: s.enabled ? s.state : 'plain',
                 extraGroups: s.extraGroups.length,
                 identifierPatterns: s.patterns,
-                configurable: s.configFile ? 'yes, by the user in the local privacy config file' : 'only through MCP environment variables',
+                configurable: s.configFile || process.env.PRIVACY_SETTINGS_PLACE ? `yes, by the user in ${SETTINGS_PLACE}` : 'only through MCP environment variables',
                 ...(s.configError ? { warning: 'privacy config file could not be read; privacy kept ON' } : {})
             };
             return { content: [{ type: 'text', text: JSON.stringify(status) }] };
