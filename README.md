@@ -3,24 +3,29 @@ Tally Prime MCP (Model Context Protocol) Server implementation to feed Tally Pri
 
 
 ## About this fork
-This is a privacy-focused fork of [dhananjay1405/tally-mcp-server](https://github.com/dhananjay1405/tally-mcp-server).
-All credit for the original MCP server, its Tally integration and its tools goes to its author,
-**Dhananjay Gokhale** (Chartered Accountant). Many thanks to him for building it and sharing it as open source
-under the MIT licence.
+> **This is only a fork.** The original project is
+> **[dhananjay1405/tally-mcp-server](https://github.com/dhananjay1405/tally-mcp-server)**, created and maintained by
+> **Dhananjay Gokhale** (Chartered Accountant). All credit for this MCP server goes to him, with sincere thanks for
+> sharing it as open source under the MIT licence. For most users, his version is the right one to use.
 
-What this fork adds (see [Privacy mode](#privacy-mode) below and [docs/PRIVACY.md](docs/PRIVACY.md)):
-* **Privacy mode**: personal data (parties, banks, capital and loan ledgers, company names, narrations,
-  addresses, contact details and Indian identifiers like PAN, Aadhaar, GSTIN, UPI) is replaced by random
-  per-session tokens before it reaches the AI. Only financial transaction data is shared as-is.
-* **Local reports with real names**: `export-report` and `export-query` save files on your PC with the
-  tokens turned back into real names; the AI only receives the file path.
-* **A config file** to switch privacy on or off, or open up narrations for audits, without a restart.
-* **A bug fix** for ledger and stock item names that end with a line break.
+**The only difference: private tokens.** In this fork, names and personal details (parties, banks, company,
+narrations, addresses, contact details, GSTIN, PAN and similar) are replaced by tokens such as `DEBTOR_4821` before
+they reach the AI. Amounts, dates and accounting heads stay real. Reports are saved on your own PC with the real
+names put back. Everything else comes from the original.
 
-These changes have been offered to the original project as a pull request. If they are accepted, please use
-the original project; if not, this fork will keep them, gratefully building on the original work.
+| | Original | This fork |
+|--|--|--|
+| Tally tools and features | Yes | Same, taken from the original |
+| Personal details | Shared as-is, or marked fields hidden with `HIDE_PII` | Replaced by tokens (can be switched off) |
+| Reports with real names saved on your PC | - | `export-report`, `export-query` |
 
-Fork maintained by [SRathinaGiri](https://github.com/SRathinaGiri).
+This fork follows the original: his new versions are merged here, and the token code sits on top.
+Currently based on **v7.17**.
+
+* **Original version:** use the links in [Download](#download) below. They do not include the tokens.
+* **This fork:** get the code from this page, run `npm install`, and see [docs/PRIVACY.md](docs/PRIVACY.md) for the settings.
+* **Questions about the tokens** belong [here](https://github.com/SRathinaGiri/tally-mcp-server); everything else belongs
+  with the [original project](https://github.com/dhananjay1405/tally-mcp-server/issues).
 
 ## Privacy mode
 This build tokenises personal data before it reaches the AI model: party, bank, capital and loan
