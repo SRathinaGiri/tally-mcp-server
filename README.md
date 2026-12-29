@@ -26,7 +26,7 @@ Currently based on **v7.17**.
 * **This fork:** download the one-click Claude Desktop installer (`.mcpb`) from this fork's
   [Releases page](https://github.com/SRathinaGiri/tally-mcp-server/releases). It starts with privacy on and read-only.
   See [docs/PRIVACY.md](docs/PRIVACY.md) for details.
-* **Questions about the tokens** go to [SRathinaGiri](https://github.com/SRathinaGiri), not to Dhananjay; everything else belongs
+* **Questions about the tokens** go to [this fork's Issues page](https://github.com/SRathinaGiri/tally-mcp-server/issues), not to Dhananjay. Please do not post real client data there. Everything else belongs
   with the [original project](https://github.com/dhananjay1405/tally-mcp-server/issues).
 
 ## Privacy mode
