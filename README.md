@@ -23,7 +23,9 @@ This fork follows the original: his new versions are merged here, and the token 
 Currently based on **v7.17**.
 
 * **Original version:** use the links in [Download](#download) below. They do not include the tokens.
-* **This fork:** get the code from this page, run `npm install`, and see [docs/PRIVACY.md](docs/PRIVACY.md) for the settings.
+* **This fork:** download the one-click Claude Desktop installer (`.mcpb`) from this fork's
+  [Releases page](https://github.com/SRathinaGiri/tally-mcp-server/releases). It starts with privacy on and read-only.
+  See [docs/PRIVACY.md](docs/PRIVACY.md) for details.
 * **Questions about the tokens** go to [SRathinaGiri](https://github.com/SRathinaGiri), not to Dhananjay; everything else belongs
   with the [original project](https://github.com/dhananjay1405/tally-mcp-server/issues).
 
@@ -50,6 +52,8 @@ Port = 9000
 *Note: Kindly avoid using Educational version of Tally Prime, which has limitations of date range. It will result in invalid / partial data being fed to LLM, leading to highly degraded &amp; incorrect responses.*
 
 ## Download
+> These are the **original version** by Dhananjay Gokhale, without the private tokens. For the tokens, see [About this fork](#about-this-fork).
+
 Avoid cloning repository directly. Utility is available for download (with required dependencies) on below link <br>
 [https://excelkida.com/resource/tally-mcp-server-v7.17.zip](https://excelkida.com/resource/tally-mcp-server-v7.17.zip)
 
